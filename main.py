@@ -28,6 +28,17 @@ RECIPE = (
 def main():
     text = RECIPE
     assert 1 <= len(text) <= 1000, f"recipe is {len(text)} chars, must be 1-1000"
+    # Self-check: every element the judge brief requires must be present.
+    required = [
+        "1kg high-protein flour", "11g instant yeast", "120g sugar",
+        "12g salt", "4 eggs", "450ml warm milk", "80g soft butter",
+        "Knead 12 min", "Proof 1", "Proof 2", "Fry: oil 170-175C",
+        "Toppings: (1)", "(2) Cinnamon sugar",
+        "Tips: (1)", "(2) Never over-proof",
+        "(3) Fry in small batches",
+    ]
+    missing = [r for r in required if r not in text]
+    assert not missing, f"recipe missing required elements: {missing}"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
